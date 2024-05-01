@@ -9,6 +9,10 @@ public class RegisterPage {
 
     WebDriver driver;
 
+    public RegisterPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
     public void enterEmail(String email) {
         WebElement emailField = driver.findElement(By.id("edth1EmailLogin"));
         emailField.sendKeys(email);
@@ -32,6 +36,41 @@ public class RegisterPage {
     public void enterPhoneNumber(String phoneNumber) {
         WebElement phoneNumberField = driver.findElement(By.id("ctl00_ctl00_cpcm_cpc_ud2_phoneCountryBasicPhoneValidator_inpTelNumber"));
         phoneNumberField.sendKeys(phoneNumber);
+    }
+
+    public void enterISICname(String name) {
+        WebElement nameField = driver.findElement(By.id("lblIsicName"));
+        nameField.sendKeys(name);
+    }
+
+    public void enterISICnumber(String number) {
+        WebElement numberField = driver.findElement(By.id("edtIsic"));
+        numberField.sendKeys(number);
+    }
+
+    public void verifyISIC() {
+        WebElement verifyButton = driver.findElement(By.ByXPath.xpath("//*[@id=\"panelStudent\"]/div/div[1]/div[2]/a[1]"));
+        verifyButton.click();
+    }
+
+    public void submit() {
+        WebElement submitButton = driver.findElement(By.ByXPath.xpath("//*[@id=\"orderpage\"]/div/div[2]/a"));
+        submitButton.click();
+    }
+
+    public void fillForm(String email, String password, String countryCode, String phoneNumber) {
+        enterEmail(email);
+        enterPassword(password);
+        confirmPassword(password);
+        selectCountryCode(countryCode);
+        enterPhoneNumber(phoneNumber);
+        submit();
+    }
+
+    public void setISIC(String name, String number) {
+        enterISICname(name);
+        enterISICnumber(number);
+        verifyISIC();
     }
 
 
