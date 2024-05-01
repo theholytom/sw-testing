@@ -7,6 +7,9 @@ import org.openqa.selenium.safari.SafariDriver;
 public class Main {
     public static void main(String[] args) {
         WebDriver driver = new SafariDriver();
-        driver.get("https://www.selenium.dev/selenium/web/web-form.html");
+        driver.get("https://www.alza.cz/pro-firmy");
+
+        // funkcionalita 1
+
     }
 }
