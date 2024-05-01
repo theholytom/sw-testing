@@ -40,4 +40,8 @@ public class HomePage {
         WebElement searchButton = driver.findElement(By.ByXPath.xpath("//*[@id=\"page\"]/div[1]/div/div/div[1]/div/header/div[5]/div/div/button"));
         searchButton.click();
     }
+
+    //change language
+    //show Wishlist
+    //add wishlist
 }
