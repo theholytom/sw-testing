@@ -38,23 +38,48 @@ public class ProcessTests {
 //    }
 
     //register
+//    @ParameterizedTest
+//    @CsvSource({"test.e--mail@example.com, password1, +420, 123 456 789"})
+//    public void register(String email, String password, String countryCode, String phoneNumber) {
+//
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        mainPage.openDropdown();
+//        registerPage = mainPage.clickRegister();
+//
+//        registerPage.fillForm(email, password, countryCode, phoneNumber);
+//        loginPage = registerPage.submit();
+//
+//        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+//
+//        loginPage.login(email, password);
+//        mainPage.openDropdown();
+//        profilePage = mainPage.clickMyProfile();
+//
+//        String mail = profilePage.getMail();
+//        String number = profilePage.getPhoneNumber();
+//
+//        // ASSERTIONS
+//        Assertions.assertEquals(email, mail);
+//        Assertions.assertEquals(countryCode + " " + phoneNumber, number);
+//
+//    }
+
+    //login
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, +420, 123 456 789"})
-    public void register(String email, String password, String countryCode, String phoneNumber) {
+    @CsvSource({"test.e--mail@example.com, password1"})
+    public void login(String username, String password) {
 
         driver.get("https://www.alza.cz/");
 
         mainPage = new MainPage(driver);
         mainPage.acceptCookies();
-        mainPage.openDropdown();
-        registerPage = mainPage.clickRegister();
+        loginPage = mainPage.clickLogin();
 
-        registerPage.fillForm(email, password, countryCode, phoneNumber);
-        loginPage = registerPage.submit();
+        loginPage.login(username, password);
 
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-
-        loginPage.login(email, password);
         mainPage.openDropdown();
         profilePage = mainPage.clickMyProfile();
 
@@ -62,26 +87,9 @@ public class ProcessTests {
         String number = profilePage.getPhoneNumber();
 
         // ASSERTIONS
-        Assertions.assertEquals(email, mail);
-        Assertions.assertEquals(countryCode + " " + phoneNumber, number);
-
+        Assertions.assertEquals(username, mail);
+        Assertions.assertEquals("+420 123 456 789", number);
     }
-
-    //login
-//    @ParameterizedTest
-//    @CsvSource({"username, password1"})
-//    public void login(String username, String password) {
-//
-//        driver.get("https://www.alza.cz/");
-//
-//        mainPage = new MainPage(driver);
-//        mainPage.acceptCookies();
-//        loginPage = mainPage.clickLogin();
-//
-//        loginPage.login(username, password);
-//
-//        // ASSERTION
-//    }
 
     // log out
 
