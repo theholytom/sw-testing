@@ -1,9 +1,9 @@
 package cz.cvut.fel.ts.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.Select;
 
 public class RegisterPage {
 
@@ -16,6 +16,9 @@ public class RegisterPage {
     public void enterEmail(String email) {
         WebElement emailField = driver.findElement(By.id("edth1EmailLogin"));
         emailField.sendKeys(email);
+        emailField.sendKeys(Keys.HOME); // Moves the cursor to the beginning of the text field
+        emailField.sendKeys(Keys.DELETE); // Deletes the first character
+
     }
 
     public void enterPassword(String password) {
@@ -28,10 +31,10 @@ public class RegisterPage {
         passwordField.sendKeys(password);
     }
 
-    public void selectCountryCode(String countryCode) {
-        Select countryCodeField = new Select (driver.findElement(By.id("ddlPhoneCountryPrefix-button")));
-        countryCodeField.selectByVisibleText(countryCode);
-    }
+//    public void selectCountryCode(String countryCode) {
+//        Select countryCodeField = new Select (driver.findElement(By.id("ddlPhoneCountryPrefix-button")));
+//        countryCodeField.selectByVisibleText(countryCode);
+//    }
 
     public void enterPhoneNumber(String phoneNumber) {
         WebElement phoneNumberField = driver.findElement(By.id("ctl00_ctl00_cpcm_cpc_ud2_phoneCountryBasicPhoneValidator_inpTelNumber"));
@@ -53,18 +56,18 @@ public class RegisterPage {
         verifyButton.click();
     }
 
-    public void submit() {
+    public LoginPage submit() {
         WebElement submitButton = driver.findElement(By.ByXPath.xpath("//*[@id=\"orderpage\"]/div/div[2]/a"));
         submitButton.click();
+        return new LoginPage(driver);
     }
 
     public void fillForm(String email, String password, String countryCode, String phoneNumber) {
         enterEmail(email);
         enterPassword(password);
         confirmPassword(password);
-        selectCountryCode(countryCode);
+//        selectCountryCode(countryCode);
         enterPhoneNumber(phoneNumber);
-        submit();
     }
 
     public void setISIC(String name, String number) {
