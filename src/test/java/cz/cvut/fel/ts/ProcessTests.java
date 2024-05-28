@@ -94,6 +94,24 @@ public class ProcessTests {
     // log out
 
     // set ISIC
+    @ParameterizedTest
+    @CsvSource({"test.e--mail@example.com, password1, isicName, isicNumber"})
+    public void setISIC(String username, String password, String name, String number) {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+        loginPage = mainPage.clickLogin();
+
+        loginPage.login(username, password);
+
+        mainPage.openDropdown();
+        profilePage = mainPage.clickMyProfile();
+        profilePage.clickIsic();
+
+        // ASSERTIONS
+
+    }
 
     // change language
 //    @ParameterizedTest

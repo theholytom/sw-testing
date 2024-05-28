@@ -15,6 +15,8 @@ public class ProfilePage {
     @FindBy(className = "phoneValue")
     WebElement phoneNumber;
 
+
+
     public ProfilePage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -26,5 +28,9 @@ public class ProfilePage {
 
     public String getPhoneNumber() {
         return phoneNumber.getText();
+    }
+
+    public void clickIsic() {
+
     }
 }
