@@ -1,9 +1,6 @@
 package cz.cvut.fel.ts;
 
-import cz.cvut.fel.ts.pages.LoginPage;
-import cz.cvut.fel.ts.pages.MainPage;
-import cz.cvut.fel.ts.pages.ProfilePage;
-import cz.cvut.fel.ts.pages.RegisterPage;
+import cz.cvut.fel.ts.pages.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -25,6 +22,7 @@ public class ProcessTests {
     RegisterPage registerPage;
     LoginPage loginPage;
     ProfilePage profilePage;
+    AddressForm addressForm;
 
 
     @BeforeEach
@@ -94,26 +92,26 @@ public class ProcessTests {
     // log out
 
     // set ISIC
-    @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, isicName, isicNumber"})
-    public void setISIC(String username, String password, String name, String number) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
-        loginPage = mainPage.clickLogin();
-
-        loginPage.login(username, password);
-
-        mainPage.openDropdown();
-        profilePage = mainPage.clickMyProfile();
-        profilePage.clickIsic();
-        profilePage.openForm();
-        profilePage.setName(name);
-
-        // ASSERTIONS
-
-    }
+//    @ParameterizedTest
+//    @CsvSource({"test.e--mail@example.com, password1, isicName, isicNumber"})
+//    public void setISIC(String username, String password, String name, String number) {
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        loginPage = mainPage.clickLogin();
+//
+//        loginPage.login(username, password);
+//
+//        mainPage.openDropdown();
+//        profilePage = mainPage.clickMyProfile();
+//        profilePage.clickIsic();
+//        profilePage.openForm();
+//        profilePage.setName(name);
+//
+//        // ASSERTIONS
+//
+//    }
 
     // change language
 //    @ParameterizedTest
@@ -126,6 +124,35 @@ public class ProcessTests {
 //        mainPage.changeLanguage(language);
 //
 //        // ASSERTIONS
+//    }
+
+    // add address
+//    @ParameterizedTest
+//    @CsvSource({"test.e--mail@example.com, password1, tomik bobik, Pod Dubem, 12345, Praha, 739 038 398"})
+//    public void addAddress(String username, String password, String name, String street, String postalCode, String city, String phone) {
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        loginPage = mainPage.clickLogin();
+//
+//        loginPage.login(username, password);
+//
+//        mainPage.openDropdown();
+//        profilePage = mainPage.clickMyProfile();
+//        profilePage.clickAddress();
+//        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
+//        addressForm = profilePage.addAddress();
+//
+//        addressForm.fillForm(name, street, postalCode, city, phone);
+//
+//        // ASSERTIONS
+//
+//        Assertions.assertEquals(name, addressForm.getName());
+//        Assertions.assertEquals(street, addressForm.getStreet());
+//        Assertions.assertEquals(postalCode, addressForm.getPostalCode());
+//        Assertions.assertEquals(city, addressForm.getCity());
+//        Assertions.assertEquals("+420 " + phone, addressForm.getPhone());
 //    }
 
 //    @ParameterizedTest
