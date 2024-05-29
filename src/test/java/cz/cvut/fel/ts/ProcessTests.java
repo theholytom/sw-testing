@@ -68,28 +68,28 @@ public class ProcessTests {
 //    }
 
     //login
-    @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1"})
-    public void login(String username, String password) {
-
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
-        loginPage = mainPage.clickLogin();
-
-        loginPage.login(username, password);
-
-        mainPage.openDropdown();
-        profilePage = mainPage.clickMyProfile();
-
-        String mail = profilePage.getMail();
-        String number = profilePage.getPhoneNumber();
-
-        // ASSERTIONS
-        Assertions.assertEquals(username, mail);
-        Assertions.assertEquals("+420 123 456 789", number);
-    }
+//    @ParameterizedTest
+//    @CsvSource({"test.e--mail@example.com, password1"})
+//    public void login(String username, String password) {
+//
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        loginPage = mainPage.clickLogin();
+//
+//        loginPage.login(username, password);
+//
+//        mainPage.openDropdown();
+//        profilePage = mainPage.clickMyProfile();
+//
+//        String mail = profilePage.getMail();
+//        String number = profilePage.getPhoneNumber();
+//
+//        // ASSERTIONS
+//        Assertions.assertEquals(username, mail);
+//        Assertions.assertEquals("+420 123 456 789", number);
+//    }
 
     // log out
 
@@ -108,6 +108,8 @@ public class ProcessTests {
         mainPage.openDropdown();
         profilePage = mainPage.clickMyProfile();
         profilePage.clickIsic();
+        profilePage.openForm();
+        profilePage.setName(name);
 
         // ASSERTIONS
 

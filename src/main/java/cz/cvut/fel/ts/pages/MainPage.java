@@ -4,6 +4,8 @@ import cz.cvut.fel.ts.Language;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -13,8 +15,12 @@ public class MainPage {
 
     WebDriver driver;
 
+    @FindBy(css = "body > div.MuiPopover-root.MuiModal-root.header-llkvzq > div.MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation8.MuiPopover-paper.header-1dmzujt > div > div > div.header-alz-136 > div > div.header-alz-142 > div > a")
+    WebElement myProfile;
+
     public MainPage(WebDriver driver) {
         this.driver = driver;
+        PageFactory.initElements(driver, this);
     }
 
     public void acceptCookies() {
@@ -28,8 +34,7 @@ public class MainPage {
     }
 
     public ProfilePage clickMyProfile() {
-        WebElement profileButton = new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.elementToBeClickable(By.cssSelector("body > div.MuiPopover-root.MuiModal-root.header-llkvzq > div.MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation8.MuiPopover-paper.header-1dmzujt > div > div > div.header-alz-136 > div > div.header-alz-142 > div > a")));
-        profileButton.click();
+        myProfile.click();
         return new ProfilePage(driver);
     }
 
