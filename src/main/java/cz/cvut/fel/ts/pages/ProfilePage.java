@@ -28,10 +28,19 @@ public class ProfilePage {
     WebElement addISIC;
 
     @FindBy(css = "#alzaDialog > div.alzaDialogBody > input.textbox.inpName")
-    WebElement nameField;
+    WebElement isicNameField;
+
+    @FindBy(css = "#alzaDialog > div.alzaDialogBody > input.textbox.inpIsicNumber")
+    WebElement isicNumberField;
+
+    @FindBy(css = "#alzaDialog > div.alzaDialogBody > div > span")
+    WebElement submitISICButton;
 
     @FindBy(css = "#content0 > div > div > div.reactPage-alz-37.reactPage-alz-38.reactPage-alz-39.reactPage-alz-40 > div > div:nth-child(3) > button")
     WebElement addButton;
+
+    @FindBy(className = "isicName")
+    WebElement outputISICNumber;
 
     public ProfilePage(WebDriver driver) {
         this.driver = driver;
@@ -68,7 +77,34 @@ public class ProfilePage {
     }
 
     public void setName(String name) {
-        nameField.clear();
-        nameField.sendKeys(name);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#alzaDialog > div.alzaDialogBody > input.textbox.inpName")));
+
+        isicNameField.clear();
+        isicNameField.sendKeys(name);
+    }
+
+    public void setISICNumber(String isicNumber) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#alzaDialog > div.alzaDialogBody > input.textbox.inpIsicNumber")));
+
+        isicNumberField.sendKeys(isicNumber);
+    }
+
+    public void submitISIC() {
+        submitISICButton.click();
+    }
+
+    public String getISICNumber() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("isicName")));
+
+        return outputISICNumber.getText();
+    }
+
+    public void addISIC(String name, String number) {
+        setName(name);
+        setISICNumber(number);
+        submitISIC();
     }
 }

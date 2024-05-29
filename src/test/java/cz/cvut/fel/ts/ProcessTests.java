@@ -92,26 +92,26 @@ public class ProcessTests {
     // log out
 
     // set ISIC
-//    @ParameterizedTest
-//    @CsvSource({"test.e--mail@example.com, password1, isicName, isicNumber"})
-//    public void setISIC(String username, String password, String name, String number) {
-//        driver.get("https://www.alza.cz/");
-//
-//        mainPage = new MainPage(driver);
-//        mainPage.acceptCookies();
-//        loginPage = mainPage.clickLogin();
-//
-//        loginPage.login(username, password);
-//
-//        mainPage.openDropdown();
-//        profilePage = mainPage.clickMyProfile();
-//        profilePage.clickIsic();
-//        profilePage.openForm();
-//        profilePage.setName(name);
-//
-//        // ASSERTIONS
-//
-//    }
+    @ParameterizedTest
+    @CsvSource({"test.e--mail@example.com, password1, Tomáš Holý, S420301310909N"})
+    public void setISIC(String username, String password, String name, String number) {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+        loginPage = mainPage.clickLogin();
+
+        loginPage.login(username, password);
+
+        mainPage.openDropdown();
+        profilePage = mainPage.clickMyProfile();
+        profilePage.clickIsic();
+        profilePage.openForm();
+        profilePage.addISIC(name, number);
+
+        // ASSERTIONS
+        Assertions.assertEquals(number, profilePage.getISICNumber());
+    }
 
     // change language
 //    @ParameterizedTest
