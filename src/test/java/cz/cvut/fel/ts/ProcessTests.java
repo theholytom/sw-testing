@@ -111,6 +111,9 @@ public class ProcessTests {
 
         // ASSERTIONS
         Assertions.assertEquals(number, profilePage.getISICNumber());
+
+        // DELETE
+        profilePage.deleteISIC();
     }
 
     // change language
