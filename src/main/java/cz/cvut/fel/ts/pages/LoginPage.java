@@ -24,4 +24,10 @@ public class LoginPage {
         WebElement submitButton = driver.findElement(By.xpath("//*[@id=\"btnLogin\"]"));
         submitButton.click();
     }
+
+    public void login(String username, String password) {
+        fillUsername(username);
+        fillPassword(password);
+        submit();
+    }
 }

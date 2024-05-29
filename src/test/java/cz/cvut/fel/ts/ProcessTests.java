@@ -1,0 +1,152 @@
+package cz.cvut.fel.ts;
+
+import cz.cvut.fel.ts.pages.LoginPage;
+import cz.cvut.fel.ts.pages.MainPage;
+import cz.cvut.fel.ts.pages.ProfilePage;
+import cz.cvut.fel.ts.pages.RegisterPage;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import java.time.Duration;
+import java.util.Objects;
+
+public class ProcessTests {
+
+    WebDriver driver;
+
+    MainPage mainPage;
+    RegisterPage registerPage;
+    LoginPage loginPage;
+    ProfilePage profilePage;
+
+
+    @BeforeEach
+    public void setUp() {
+        driver = new ChromeDriver();
+    }
+
+//    @AfterEach
+//    public void finish () {
+//        driver.quit();
+//    }
+
+    //register
+//    @ParameterizedTest
+//    @CsvSource({"test.e--mail@example.com, password1, +420, 123 456 789"})
+//    public void register(String email, String password, String countryCode, String phoneNumber) {
+//
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        mainPage.openDropdown();
+//        registerPage = mainPage.clickRegister();
+//
+//        registerPage.fillForm(email, password, countryCode, phoneNumber);
+//        loginPage = registerPage.submit();
+//
+//        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+//
+//        loginPage.login(email, password);
+//        mainPage.openDropdown();
+//        profilePage = mainPage.clickMyProfile();
+//
+//        String mail = profilePage.getMail();
+//        String number = profilePage.getPhoneNumber();
+//
+//        // ASSERTIONS
+//        Assertions.assertEquals(email, mail);
+//        Assertions.assertEquals(countryCode + " " + phoneNumber, number);
+//
+//    }
+
+    //login
+//    @ParameterizedTest
+//    @CsvSource({"test.e--mail@example.com, password1"})
+//    public void login(String username, String password) {
+//
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        loginPage = mainPage.clickLogin();
+//
+//        loginPage.login(username, password);
+//
+//        mainPage.openDropdown();
+//        profilePage = mainPage.clickMyProfile();
+//
+//        String mail = profilePage.getMail();
+//        String number = profilePage.getPhoneNumber();
+//
+//        // ASSERTIONS
+//        Assertions.assertEquals(username, mail);
+//        Assertions.assertEquals("+420 123 456 789", number);
+//    }
+
+    // log out
+
+    // set ISIC
+    @ParameterizedTest
+    @CsvSource({"test.e--mail@example.com, password1, isicName, isicNumber"})
+    public void setISIC(String username, String password, String name, String number) {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+        loginPage = mainPage.clickLogin();
+
+        loginPage.login(username, password);
+
+        mainPage.openDropdown();
+        profilePage = mainPage.clickMyProfile();
+        profilePage.clickIsic();
+        profilePage.openForm();
+        profilePage.setName(name);
+
+        // ASSERTIONS
+
+    }
+
+    // change language
+//    @ParameterizedTest
+//    @EnumSource(value = Language.class, names = "EN")
+//    public void changeLanguage(Language language) {
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        mainPage.changeLanguage(language);
+//
+//        // ASSERTIONS
+//    }
+
+//    @ParameterizedTest
+//    @CsvSource({"test.mail@example.com, password1"})
+//    public void test(String email, String password) {
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        loginPage = mainPage.clickLogin();
+//
+//        loginPage.login(email, password);
+//
+//        mainPage.openDropdown();
+//        profilePage = mainPage.clickMyProfile();
+//
+//        String mail = profilePage.getMail();
+//        String number = profilePage.getPhoneNumber();
+//
+//        // ASSERTIONS
+//        Assertions.assertEquals(email, mail);
+//        Assertions.assertEquals("+420 123 456 789", number);
+//    }
+}
