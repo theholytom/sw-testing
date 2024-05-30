@@ -43,6 +43,7 @@ public class MainPage {
     }
 
     public ProfilePage clickMyProfile() {
+        new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.elementToBeClickable(By.cssSelector("body > div.MuiPopover-root.MuiModal-root.header-llkvzq > div.MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation8.MuiPopover-paper.header-1dmzujt > div > div > div.header-alz-136 > div > div.header-alz-142 > div > a")));
         myProfile.click();
         return new ProfilePage(driver);
     }
@@ -86,7 +87,4 @@ public class MainPage {
         // ASSERTIONS
 
     }
-
-    //show Wishlist
-    //add wishlist
 }

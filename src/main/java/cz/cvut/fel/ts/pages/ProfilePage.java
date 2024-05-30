@@ -49,7 +49,7 @@ public class ProfilePage {
     @FindBy(xpath = "/html/body/div[5]/div/div/div[1]/div[5]/div/div/div/div[1]/div/div[1]/div/button[2]")
     WebElement deleteAddressButton;
 
-    @FindBy(xpath = "/html/body/div[11]/div[3]/div/div/div/div[4]/button")
+    @FindBy(css = "body > div.MuiDialog-root.reactPage-alz-88.reactPage-alz-84.reactPage-alz-85.reactPage-alz-86.undefined.MuiModal-root.react-page-12i68ig > div.MuiDialog-container.MuiDialog-scrollPaper.react-page-ekeie0 > div > div > div > div.MuiGrid-root.MuiGrid-item.MuiGrid-grid-xs-6.reactPage-alz-173.react-page-1s50f5r > button")
     WebElement confirmAddressDeleteButton;
 
     public ProfilePage(WebDriver driver) {

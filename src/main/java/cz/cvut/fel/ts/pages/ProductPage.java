@@ -26,7 +26,7 @@ public class ProductPage {
     @FindBy(className = "price-box__price")
     WebElement productPrice;
 
-    @FindBy(css = ".js-quantity-block__plus.quantity-block__plus")
+    @FindBy(css = "#detailText > div.price-detail > div.price-detail__row > div.price-detail__right-col > div > div.js-quantity-block.quantity-block > div.js-quantity-block__plus.quantity-block__plus")
     WebElement plusButton;
 
     @FindBy(css = ".countPlus")
@@ -68,6 +68,7 @@ public class ProductPage {
     }
 
     public void increaseQuantity(int increase) {
+        new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.elementToBeClickable(By.cssSelector("#detailText > div.price-detail > div.price-detail__row > div.price-detail__right-col > div > div.js-quantity-block.quantity-block > div.js-quantity-block__plus.quantity-block__plus")));
         for (int i = increase; i > 0 ; i--) {
             plusButton.click();
         }
@@ -106,5 +107,9 @@ public class ProductPage {
     public void goToCart() {
         WebElement cart = driver.findElement(By.xpath("//*[@id=\"page\"]/div[4]/div/div/div[1]/div/header/div[6]"));
         cart.click();
+    }
+
+    public ShoppingCartPage continueToCart() {
+        return new ShoppingCartPage(driver);
     }
 }
