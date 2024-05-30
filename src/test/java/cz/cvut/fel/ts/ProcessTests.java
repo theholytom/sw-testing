@@ -164,34 +164,34 @@ public class ProcessTests {
         profilePage.deleteAddress();
     }
 
-//    @ParameterizedTest
-//    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml"})
-//    public void addToFavorite(String username, String password, String query) {
-//        driver.get("https://www.alza.cz/");
-//
-//        mainPage = new MainPage(driver);
-//        mainPage.acceptCookies();
-//        loginPage = mainPage.clickLogin();
-//
-//        loginPage.login(username, password);
-//
-//        search = mainPage.search(query);
-//
-//        productPage = search.clickResult(0);
-//
-//        productPage.addToFavorite();
-//        String expectedName = productPage.getProductName();
-//        String expectedPrice = productPage.getProductPrice();
-//
-//        favoritePage = productPage.viewFavorite();
-//
-//        // ASSERTIONS
-//
-//        Assertions.assertEquals(expectedName, favoritePage.getItemName(2));
-//        Assertions.assertEquals(expectedPrice, favoritePage.getItemPrice(0));
-//
-//        favoritePage.removeFromFavorite();
-//    }
+    @ParameterizedTest
+    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml"})
+    public void addToFavorite(String username, String password, String query) {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+        loginPage = mainPage.clickLogin();
+
+        loginPage.login(username, password);
+
+        search = mainPage.search(query);
+
+        productPage = search.clickResult(0);
+
+        productPage.addToFavorite();
+        String expectedName = productPage.getProductName();
+        String expectedPrice = productPage.getProductPrice();
+
+        favoritePage = productPage.viewFavorite();
+
+        // ASSERTIONS
+
+        Assertions.assertEquals(expectedName, favoritePage.getItemName(2));
+        Assertions.assertEquals(expectedPrice, favoritePage.getItemPrice(0));
+
+        favoritePage.removeFromFavorite();
+    }
 
 //    @ParameterizedTest
 //    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml, 1"})
