@@ -262,4 +262,38 @@ public class ProcessTests {
         Assertions.assertEquals(expectedPrice, shoppingCartPage.getProductPrice());
         Assertions.assertEquals(expectedQuantity, shoppingCartPage.getQuantity());
     }
+
+    @ParameterizedTest
+    @CsvSource({"AlzaPower Core Charge USB-A to USB-C 2.0 2m bílý"})
+    public void twoProductsQuantityDiscount(String query) {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+
+        search = mainPage.search(query);
+
+        productPage = search.clickResult(0);
+
+        int formerPrice = Integer.parseInt(productPage.getProductPrice());
+
+        // increase quantity to 2
+        productPage.specialIncreaseQuantity(1);
+
+        // get discount
+        double discount = productPage.getQuantityDiscount();
+
+        productPage.addToCart();
+        productPage.goToCart();
+
+        ShoppingCartPage shoppingCartPage = new ShoppingCartPage(driver);
+        double totalPrice = shoppingCartPage.getTotalPrice();
+
+        int discountPrice = (int) (2 * formerPrice - Math.round(discount));
+
+        // ASSERTIONS
+        Assertions.assertEquals(discountPrice, totalPrice);
+
+    }
+
 }
