@@ -23,6 +23,9 @@ public class ProcessTests {
     LoginPage loginPage;
     ProfilePage profilePage;
     AddressForm addressForm;
+    Search search;
+    ProductPage productPage;
+    FavoritePage favoritePage;
 
 
     @BeforeEach
@@ -92,29 +95,29 @@ public class ProcessTests {
     // log out
 
     // set ISIC
-    @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, Tomáš Holý, S420301310909N"})
-    public void setISIC(String username, String password, String name, String number) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
-        loginPage = mainPage.clickLogin();
-
-        loginPage.login(username, password);
-
-        mainPage.openDropdown();
-        profilePage = mainPage.clickMyProfile();
-        profilePage.clickIsic();
-        profilePage.openForm();
-        profilePage.addISIC(name, number);
-
-        // ASSERTIONS
-        Assertions.assertEquals(number, profilePage.getISICNumber());
-
-        // DELETE
-        profilePage.deleteISIC();
-    }
+//    @ParameterizedTest
+//    @CsvSource({"test.e--mail@example.com, password1, Tomáš Holý, S420301310909N"})
+//    public void setISIC(String username, String password, String name, String number) {
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        loginPage = mainPage.clickLogin();
+//
+//        loginPage.login(username, password);
+//
+//        mainPage.openDropdown();
+//        profilePage = mainPage.clickMyProfile();
+//        profilePage.clickIsic();
+//        profilePage.openForm();
+//        profilePage.addISIC(name, number);
+//
+//        // ASSERTIONS
+//        Assertions.assertEquals(number, profilePage.getISICNumber());
+//
+//        // DELETE
+//        profilePage.deleteISIC();
+//    }
 
     // change language
 //    @ParameterizedTest
@@ -179,4 +182,52 @@ public class ProcessTests {
 //        Assertions.assertEquals(email, mail);
 //        Assertions.assertEquals("+420 123 456 789", number);
 //    }
+
+//    @ParameterizedTest
+//    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml"})
+//    public void addToFavorite(String username, String password, String query) {
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        loginPage = mainPage.clickLogin();
+//
+//        loginPage.login(username, password);
+//
+//        search = mainPage.search(query);
+//
+//        productPage = search.clickResult(0);
+//
+//        productPage.addToFavorite();
+//        String expectedName = productPage.getProductName();
+//        String expectedPrice = productPage.getProductPrice();
+//
+//        favoritePage = productPage.viewFavorite();
+//
+//        // ASSERTIONS
+//
+//        Assertions.assertEquals(expectedName, favoritePage.getItemName(2));
+//        Assertions.assertEquals(expectedPrice, favoritePage.getItemPrice(0));
+//    }
+
+    @ParameterizedTest
+    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml, 1"})
+    public void increaseQuantity(String username, String password, String query, int increase) {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+        loginPage = mainPage.clickLogin();
+
+        loginPage.login(username, password);
+
+        search = mainPage.search(query);
+
+        productPage = search.clickResult(0);
+        productPage.increaseQuantity((increase));
+
+        // ASSERTIONS
+        Assertions.assertEquals(productPage.getQuantity(), increase + 1);
+
+    }
 }
