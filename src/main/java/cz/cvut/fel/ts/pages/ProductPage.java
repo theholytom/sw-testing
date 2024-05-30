@@ -26,6 +26,12 @@ public class ProductPage {
     @FindBy(className = "price-box__price")
     WebElement productPrice;
 
+    @FindBy(css = ".js-quantity-block__plus.quantity-block__plus")
+    WebElement plusButton;
+
+    @FindBy(css = "#detailText > div.price-detail > div.price-detail__row > div.price-detail__right-col > div > div.js-quantity-block.quantity-block > div.quantity-block__input-wrapper > input")
+    WebElement quantity;
+
     public ProductPage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -57,4 +63,16 @@ public class ProductPage {
     public String getProductPrice() {
         return productPrice.getText().split(",")[0];
     }
+
+    public void increaseQuantity(int increase) {
+        for (int i = increase; i > 0 ; i--) {
+            plusButton.click();
+        }
+    }
+
+    public Integer getQuantity() {
+        quantity.click();
+        return Integer.parseInt(quantity.getAttribute("value"));
+    }
+    // .split(" ")[0]
 }
