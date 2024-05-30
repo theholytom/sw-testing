@@ -24,6 +24,8 @@ public class ProcessTests {
     ProfilePage profilePage;
     AddressForm addressForm;
     Search search;
+    ProductPage productPage;
+    FavoritePage favoritePage;
 
 
     @BeforeEach
@@ -194,7 +196,21 @@ public class ProcessTests {
 
         search = mainPage.search(query);
 
-        search.clickResult(0);
+        productPage = search.clickResult(0);
 
+        productPage.addToFavorite();
+        String expectedName = productPage.getProductName();
+        String expectedPrice = productPage.getProductPrice();
+
+        favoritePage = productPage.viewFavorite();
+
+        // ASSERTIONS
+
+        Assertions.assertEquals(expectedName, favoritePage.getItemName(2));
+        Assertions.assertEquals(expectedPrice, favoritePage.getItemPrice(0));
     }
+
+//    @ParameterizedTest
+//    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml"})
+//    public void changeQuantity(String username, String password, String query, )
 }
