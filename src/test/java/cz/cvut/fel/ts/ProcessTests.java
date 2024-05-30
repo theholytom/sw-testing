@@ -193,27 +193,27 @@ public class ProcessTests {
         favoritePage.removeFromFavorite();
     }
 
-//    @ParameterizedTest
-//    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml, 1"})
-//    public void increaseQuantity(String username, String password, String query, int increase) {
-//        driver.get("https://www.alza.cz/");
-//
-//        mainPage = new MainPage(driver);
-//        mainPage.acceptCookies();
-//        loginPage = mainPage.clickLogin();
-//
-//        loginPage.login(username, password);
-//
-//        search = mainPage.search(query);
-//
-//        productPage = search.clickResult(0);
-//        productPage.increaseQuantity((increase));
-//
-//        // ASSERTIONS
-//        Assertions.assertEquals(productPage.getQuantity(), increase + 1);
-//
-//    }
-//
+    @ParameterizedTest
+    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml, 1"})
+    public void increaseQuantity(String username, String password, String query, int increase) {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+        loginPage = mainPage.clickLogin();
+
+        loginPage.login(username, password);
+
+        search = mainPage.search(query);
+
+        productPage = search.clickResult(0);
+        productPage.increaseQuantity((increase));
+
+        // ASSERTIONS
+        Assertions.assertEquals(productPage.getQuantity(), increase + 1);
+
+    }
+
 //    @ParameterizedTest
 //    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml, 2"})
 //    public void addToCart(String username, String password, String query, int quantity) {
