@@ -3,12 +3,26 @@ package cz.cvut.fel.ts.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 
 public class ShoppingCartPage {
+
     WebDriver driver;
     String url = "https://www.alza.cz/Order1.htm";
+
+    @FindBy(className = "mainItem")
+    WebElement outputName;
+
+    @FindBy(className = "c5")
+    WebElement outputPrize;
+
+    @FindBy(xpath = "/html/body/div[5]/div/div/div[1]/div[5]/div/div/div[3]/div[7]/div/table/tbody/tr/td[3]/div/div[2]/input")
+    WebElement outputQuantity;
+
     public ShoppingCartPage(WebDriver driver) {
         this.driver = driver;
+        PageFactory.initElements(driver, this);
         driver.get(url);
     }
 
@@ -19,5 +33,17 @@ public class ShoppingCartPage {
     public double getTotalPrice() {
         WebElement totalPrice = driver.findElement(By.xpath("//*[@class=\"last price\"]"));
         return Double.parseDouble(totalPrice.getText().replace("Kč", "").replace(" ", ""));
+    }
+
+    public String getProductName() {
+        return outputName.getText();
+    }
+
+    public int getQuantity() {
+        return Integer.parseInt(outputQuantity.getAttribute("value"));
+    }
+
+    public int getProductPrice() {
+       return Integer.parseInt(outputPrize.getText().split(" ")[0]);
     }
 }

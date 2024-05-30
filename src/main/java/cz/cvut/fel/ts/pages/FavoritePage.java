@@ -17,6 +17,9 @@ public class FavoritePage {
     @FindBy(className = "price")
     List<WebElement> prices;
 
+    @FindBy(className = "close")
+    WebElement deleteButton;
+
     public FavoritePage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -32,5 +35,9 @@ public class FavoritePage {
 
     public String getTotalPrice() {
         return null;
+    }
+
+    public void removeFromFavorite() {
+        deleteButton.click();
     }
 }

@@ -32,6 +32,9 @@ public class ProductPage {
     @FindBy(css = "#detailText > div.price-detail > div.price-detail__row > div.price-detail__right-col > div > div.js-quantity-block.quantity-block > div.quantity-block__input-wrapper > input")
     WebElement quantity;
 
+    @FindBy(id = "varBToBasketButton")
+    WebElement continueToCartButton;
+
     public ProductPage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -74,5 +77,9 @@ public class ProductPage {
         quantity.click();
         return Integer.parseInt(quantity.getAttribute("value"));
     }
-    // .split(" ")[0]
+
+    public ShoppingCartPage continueToCart() {
+        continueToCartButton.click();
+        return new ShoppingCartPage(driver);
+    }
 }
