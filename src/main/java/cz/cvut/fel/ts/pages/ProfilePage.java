@@ -46,6 +46,12 @@ public class ProfilePage {
     @FindBy(className = "delete")
     WebElement deleteISICButton;
 
+    @FindBy(xpath = "/html/body/div[5]/div/div/div[1]/div[5]/div/div/div/div[1]/div/div[1]/div/button[2]")
+    WebElement deleteAddressButton;
+
+    @FindBy(xpath = "/html/body/div[11]/div[3]/div/div/div/div[4]/button")
+    WebElement confirmAddressDeleteButton;
+
     public ProfilePage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -118,5 +124,13 @@ public class ProfilePage {
         setName(name);
         setISICNumber(number);
         submitISIC();
+    }
+
+    public void deleteAddress() {
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
+        deleteAddressButton.click();
+
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
+        confirmAddressDeleteButton.click();
     }
 }

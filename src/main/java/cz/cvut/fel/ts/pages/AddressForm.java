@@ -5,6 +5,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
+import java.time.Duration;
+
 public class AddressForm {
 
     WebDriver driver;
@@ -69,6 +71,7 @@ public class AddressForm {
     }
 
     public void fillForm(String name, String street, String postalCode, String city, String phone) {
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
         setName(name);
         setStreet(street);
         setPostalCode(postalCode);

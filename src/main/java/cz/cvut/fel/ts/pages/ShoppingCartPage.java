@@ -5,6 +5,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class ShoppingCartPage {
 
@@ -19,6 +23,12 @@ public class ShoppingCartPage {
 
     @FindBy(xpath = "/html/body/div[5]/div/div/div[1]/div[5]/div/div/div[3]/div[7]/div/table/tbody/tr/td[3]/div/div[2]/input")
     WebElement outputQuantity;
+
+    @FindBy(css = ".item-options__trigger.js-item-options-trigger")
+    WebElement dropdown;
+
+    @FindBy(xpath = "/html/body/div[5]/div/div/div[1]/div[5]/div/div/div[3]/div[7]/div/table/tbody/tr/td[7]/div/div/ul/li[1]")
+    WebElement deleteButton;
 
     public ShoppingCartPage(WebDriver driver) {
         this.driver = driver;
@@ -44,6 +54,18 @@ public class ShoppingCartPage {
     }
 
     public int getProductPrice() {
-       return Integer.parseInt(outputPrize.getText().split(" ")[0]);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("c5")));
+
+        return Integer.parseInt(outputPrize.getText().split(" ")[0]);
+    }
+
+    public void deleteFromCart() {
+        dropdown.click();
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div[5]/div/div/div[1]/div[5]/div/div/div[3]/div[7]/div/table/tbody/tr/td[7]/div/div/ul/li[1]")));
+
+        deleteButton.click();
     }
 }

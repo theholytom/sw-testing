@@ -134,55 +134,35 @@ public class ProcessTests {
 //    }
 
     // add address
-//    @ParameterizedTest
-//    @CsvSource({"test.e--mail@example.com, password1, tomik bobik, Pod Dubem, 12345, Praha, 739 038 398"})
-//    public void addAddress(String username, String password, String name, String street, String postalCode, String city, String phone) {
-//        driver.get("https://www.alza.cz/");
-//
-//        mainPage = new MainPage(driver);
-//        mainPage.acceptCookies();
-//        loginPage = mainPage.clickLogin();
-//
-//        loginPage.login(username, password);
-//
-//        mainPage.openDropdown();
-//        profilePage = mainPage.clickMyProfile();
-//        profilePage.clickAddress();
-//        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
-//        addressForm = profilePage.addAddress();
-//
-//        addressForm.fillForm(name, street, postalCode, city, phone);
-//
-//        // ASSERTIONS
-//
-//        Assertions.assertEquals(name, addressForm.getName());
-//        Assertions.assertEquals(street, addressForm.getStreet());
-//        Assertions.assertEquals(postalCode, addressForm.getPostalCode());
-//        Assertions.assertEquals(city, addressForm.getCity());
-//        Assertions.assertEquals("+420 " + phone, addressForm.getPhone());
-//    }
+    @ParameterizedTest
+    @CsvSource({"test.e--mail@example.com, password1, tomik bobik, Pod Dubem, 12345, Praha, 739 038 398"})
+    public void addAddress(String username, String password, String name, String street, String postalCode, String city, String phone) {
+        driver.get("https://www.alza.cz/");
 
-//    @ParameterizedTest
-//    @CsvSource({"test.mail@example.com, password1"})
-//    public void test(String email, String password) {
-//        driver.get("https://www.alza.cz/");
-//
-//        mainPage = new MainPage(driver);
-//        mainPage.acceptCookies();
-//        loginPage = mainPage.clickLogin();
-//
-//        loginPage.login(email, password);
-//
-//        mainPage.openDropdown();
-//        profilePage = mainPage.clickMyProfile();
-//
-//        String mail = profilePage.getMail();
-//        String number = profilePage.getPhoneNumber();
-//
-//        // ASSERTIONS
-//        Assertions.assertEquals(email, mail);
-//        Assertions.assertEquals("+420 123 456 789", number);
-//    }
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+        loginPage = mainPage.clickLogin();
+
+        loginPage.login(username, password);
+
+        mainPage.openDropdown();
+        profilePage = mainPage.clickMyProfile();
+        profilePage.clickAddress();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
+        addressForm = profilePage.addAddress();
+
+        addressForm.fillForm(name, street, postalCode, city, phone);
+
+        // ASSERTIONS
+
+        Assertions.assertEquals(name, addressForm.getName());
+        Assertions.assertEquals(street, addressForm.getStreet());
+        Assertions.assertEquals(postalCode, addressForm.getPostalCode());
+        Assertions.assertEquals(city, addressForm.getCity());
+        Assertions.assertEquals("+420 " + phone, addressForm.getPhone());
+
+        profilePage.deleteAddress();
+    }
 
 //    @ParameterizedTest
 //    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml"})
@@ -233,35 +213,37 @@ public class ProcessTests {
 //        Assertions.assertEquals(productPage.getQuantity(), increase + 1);
 //
 //    }
-
-    @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml, 2"})
-    public void addToCart(String username, String password, String query, int quantity) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
-        loginPage = mainPage.clickLogin();
-
-        loginPage.login(username, password);
-
-        search = mainPage.search(query);
-
-        productPage = search.clickResult(0);
-        int expectedPrice = Integer.parseInt(productPage.getProductPrice());
-        if (quantity > 1) {
-            productPage.increaseQuantity(quantity - 1);
-            expectedPrice += expectedPrice * (quantity - 1);
-        }
-        int expectedQuantity = productPage.getQuantity();
-        productPage.addToCart();
-
-        shoppingCartPage = productPage.continueToCart();
-
-        // ASSERTIONS
-        Assertions.assertEquals(expectedPrice, shoppingCartPage.getProductPrice());
-        Assertions.assertEquals(expectedQuantity, shoppingCartPage.getQuantity());
-    }
+//
+//    @ParameterizedTest
+//    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml, 2"})
+//    public void addToCart(String username, String password, String query, int quantity) {
+//        driver.get("https://www.alza.cz/");
+//
+//        mainPage = new MainPage(driver);
+//        mainPage.acceptCookies();
+//        loginPage = mainPage.clickLogin();
+//
+//        loginPage.login(username, password);
+//
+//        search = mainPage.search(query);
+//
+//        productPage = search.clickResult(0);
+//        int expectedPrice = Integer.parseInt(productPage.getProductPrice());
+//        if (quantity > 1) {
+//            productPage.increaseQuantity(quantity - 1);
+//            expectedPrice += expectedPrice * (quantity - 1);
+//        }
+//        int expectedQuantity = productPage.getQuantity();
+//        productPage.addToCart();
+//
+//        shoppingCartPage = productPage.continueToCart();
+//
+//        // ASSERTIONS
+//        Assertions.assertEquals(expectedPrice, shoppingCartPage.getProductPrice());
+//        Assertions.assertEquals(expectedQuantity, shoppingCartPage.getQuantity());
+//
+//        shoppingCartPage.deleteFromCart();
+//    }
 
     @ParameterizedTest
     @CsvSource({"AlzaPower Core Charge USB-A to USB-C 2.0 2m bílý"})

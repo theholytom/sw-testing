@@ -15,6 +15,9 @@ public class MainPage {
 
     WebDriver driver;
 
+    @FindBy(css = "#page > div.header-wrapper > div > div > div.header-alz-1 > div > header > div.header-alz-10 > div > button > div.header-alz-21.header-alz-34 > span.header-alz-25")
+    WebElement clickLoginButton;
+
     @FindBy(css = "body > div.MuiPopover-root.MuiModal-root.header-llkvzq > div.MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation8.MuiPopover-paper.header-1dmzujt > div > div > div.header-alz-136 > div > div.header-alz-142 > div > a")
     WebElement myProfile;
 
@@ -45,8 +48,10 @@ public class MainPage {
     }
 
     public LoginPage clickLogin() {
-        WebElement loginButton = driver.findElement(By.ByCssSelector.cssSelector("#page > div.header-wrapper > div > div > div.header-alz-1 > div > header > div.header-alz-10 > div > button > div.header-alz-21.header-alz-34 > span.header-alz-25"));
-        loginButton.click();
+//        WebElement loginButton = driver.findElement(By.ByCssSelector.cssSelector("#page > div.header-wrapper > div > div > div.header-alz-1 > div > header > div.header-alz-10 > div > button > div.header-alz-21.header-alz-34 > span.header-alz-25"));
+//        loginButton.click();
+        new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.elementToBeClickable(By.cssSelector("#page > div.header-wrapper > div > div > div.header-alz-1 > div > header > div.header-alz-10 > div > button > div.header-alz-21.header-alz-34 > span.header-alz-25")));
+        clickLoginButton.click();
         return new LoginPage(driver);
     }
 

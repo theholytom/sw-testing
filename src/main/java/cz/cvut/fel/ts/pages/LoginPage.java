@@ -11,17 +11,17 @@ public class LoginPage {
     }
 
     public void fillUsername(String username) {
-        WebElement usernameField = driver.findElement(By.xpath("//*[@id=\"userName\"]"));
+        WebElement usernameField = driver.findElement(By.id("userName"));
         usernameField.sendKeys(username);
     }
 
     public void fillPassword(String password) {
-        WebElement passwordField = driver.findElement(By.xpath("//*[@id=\"password\"]"));
+        WebElement passwordField = driver.findElement(By.id("password"));
         passwordField.sendKeys(password);
     }
 
     public void submit() {
-        WebElement submitButton = driver.findElement(By.xpath("//*[@id=\"btnLogin\"]"));
+        WebElement submitButton = driver.findElement(By.id("btnLogin"));
         submitButton.click();
     }
 
