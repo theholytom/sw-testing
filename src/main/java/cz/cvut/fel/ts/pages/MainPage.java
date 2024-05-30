@@ -59,7 +59,7 @@ public class MainPage {
     public Search search(String query) {
         searchField.sendKeys(query);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
-        searchButton.click();
+        searchField.sendKeys("\n");
         return new Search(driver);
     }
 

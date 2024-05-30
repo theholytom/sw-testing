@@ -29,6 +29,9 @@ public class ProductPage {
     @FindBy(css = ".js-quantity-block__plus.quantity-block__plus")
     WebElement plusButton;
 
+    @FindBy(css = ".countPlus")
+    WebElement specialPlusButton;
+
     @FindBy(css = "#detailText > div.price-detail > div.price-detail__row > div.price-detail__right-col > div > div.js-quantity-block.quantity-block > div.quantity-block__input-wrapper > input")
     WebElement quantity;
 
@@ -70,9 +73,38 @@ public class ProductPage {
         }
     }
 
+    public void specialIncreaseQuantity(int increase) {
+        for (int i = increase; i > 0 ; i--) {
+            specialPlusButton.click();
+        }
+    }
+
     public Integer getQuantity() {
         quantity.click();
         return Integer.parseInt(quantity.getAttribute("value"));
     }
     // .split(" ")[0]
+
+    public double getQuantityDiscount() {
+        // Define a wait time
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        // Wait until the text of the element changes from "Ušetříte 0 Kč"
+        wait.until(ExpectedConditions.not(ExpectedConditions.textToBe(By.className("discount"), "Ušetříte 0 Kč")));
+
+        // Find the element again after the wait
+        WebElement discount = driver.findElement(By.className("discount"));
+
+        // Get the text of the element
+        String discountText = discount.getText();
+        System.out.println(discountText);
+
+        // Extract the number part and return it as a double
+        return Double.parseDouble(discountText.split(" ")[1].replace(',', '.'));
+    }
+
+    public void goToCart() {
+        WebElement cart = driver.findElement(By.xpath("//*[@id=\"page\"]/div[4]/div/div/div[1]/div/header/div[6]"));
+        cart.click();
+    }
 }
