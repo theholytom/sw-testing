@@ -18,6 +18,12 @@ public class MainPage {
     @FindBy(css = "body > div.MuiPopover-root.MuiModal-root.header-llkvzq > div.MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation8.MuiPopover-paper.header-1dmzujt > div > div > div.header-alz-136 > div > div.header-alz-142 > div > a")
     WebElement myProfile;
 
+    @FindBy(css = "#page > div.header-wrapper > div > div > div.header-alz-1 > div > header > div.header-alz-6 > div > div > div > input")
+    WebElement searchField;
+
+    @FindBy(css = "#page > div.header-wrapper > div > div > div.header-alz-1 > div > header > div.header-alz-6 > div > div.header-alz-136.header-alz-137 > div.header-alz-140 > div > a")
+    WebElement searchButton;
+
     public MainPage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -50,11 +56,11 @@ public class MainPage {
         return new RegisterPage(driver);
     }
 
-    public void search(String query) {
-        WebElement searchField = driver.findElement(By.ByXPath.xpath("//*[@id=\"page\"]/div[1]/div/div/div[1]/div/header/div[5]/div/div/div/input"));
+    public Search search(String query) {
         searchField.sendKeys(query);
-        WebElement searchButton = driver.findElement(By.ByXPath.xpath("//*[@id=\"page\"]/div[1]/div/div/div[1]/div/header/div[5]/div/div/button"));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
         searchButton.click();
+        return new Search(driver);
     }
 
     //change language
