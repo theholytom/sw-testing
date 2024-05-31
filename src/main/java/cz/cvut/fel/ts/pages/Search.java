@@ -14,6 +14,9 @@ public class Search {
     @FindBy(css = ".name.browsinglink")
     List<WebElement> results;
 
+    @FindBy(css = "#h1c")
+    WebElement searchQuery;
+
     public Search(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -22,5 +25,12 @@ public class Search {
     public ProductPage clickResult(int id) {
         results.get(id).click();
         return new ProductPage(driver);
+    }
+
+    public String GetResultText(int id) {
+        return results.get(id).getText();
+    }
+    public String getSearchQuery() {
+        return searchQuery.getText();
     }
 }
