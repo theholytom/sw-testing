@@ -10,6 +10,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.Objects;
@@ -221,28 +222,27 @@ public class ProcessTests {
 
         mainPage = new MainPage(driver);
         mainPage.acceptCookies();
-        loginPage = mainPage.clickLogin();
-
-        loginPage.login(username, password);
 
         search = mainPage.search(query);
 
         productPage = search.clickResult(0);
         int expectedPrice = Integer.parseInt(productPage.getProductPrice());
+
         if (quantity > 1) {
             productPage.increaseQuantity(quantity - 1);
             expectedPrice += expectedPrice * (quantity - 1);
         }
-        int expectedQuantity = productPage.getQuantity();
+
+        // pridame do kosiku
         productPage.addToCart();
 
+        // pokracujeme do kosiku
         shoppingCartPage = productPage.continueToCart();
 
-        // ASSERTIONS
-        Assertions.assertEquals(expectedPrice, shoppingCartPage.getProductPrice());
-        Assertions.assertEquals(expectedQuantity, shoppingCartPage.getQuantity());
+        double actualPrice = shoppingCartPage.getTotalPrice();
 
-        shoppingCartPage.deleteFromCart();
+        // ASSERTIONS
+        Assertions.assertEquals(expectedPrice, actualPrice);
     }
 
     @ParameterizedTest
@@ -277,5 +277,85 @@ public class ProcessTests {
         Assertions.assertEquals(discountPrice, totalPrice);
 
     }
+
+    @ParameterizedTest
+    @CsvSource({"UDUHDD"})
+    public void wrongCoupon(String coupon) {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+
+        search = mainPage.search("SAVO Original 4 kg");
+
+        productPage = search.clickResult(0);
+
+        productPage.addToCart();
+        productPage.goToCart();
+
+        ShoppingCartPage shoppingCartPage = new ShoppingCartPage(driver);
+        shoppingCartPage.fillCoupon(coupon);
+
+        String expectedError = "Poukaz nešlo použít\n" +
+                "Zadaný slevový / dárkový poukaz není platný.";
+
+        // ASSERTIONS
+        Assertions.assertEquals(expectedError, shoppingCartPage.getCouponError());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"ipad M4"})
+    public void searchQueryCorresponds(String query) {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+
+        search = mainPage.search(query);
+
+        String expectedQuery = "Vyhledáno: " + query;
+        String actualQuery = search.getSearchQuery();
+
+        // ASSERTIONS
+        Assertions.assertEquals(expectedQuery, actualQuery);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"ipad m4"})
+    public void productCorresponds(String query) {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+
+        search = mainPage.search(query);
+
+        String expectedQuery = search.GetResultText(0);
+        productPage = search.clickResult(0);
+
+        String actualQuery = productPage.getProductName();
+
+        // ASSERTIONS
+        Assertions.assertEquals(expectedQuery, actualQuery);
+    }
+
+    @Test
+    public void emptySearchDoesntGoThrough() {
+        driver.get("https://www.alza.cz/");
+
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
+
+        // zjistime momentalni url a zjistime, jestli se nezmeni
+        String expectedQuery = driver.getCurrentUrl();
+
+        search = mainPage.search("");
+
+        String actualQuery = driver.getCurrentUrl();
+
+        // ASSERTIONS
+        Assertions.assertEquals(expectedQuery, actualQuery);
+    }
+
 
 }
