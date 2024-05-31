@@ -165,7 +165,7 @@ public class ProcessTests {
     }
 
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml"})
+    @CsvSource({"test.e--mail@example.com, password1, SAVO Original 4 kg"})
     public void addToFavorite(String username, String password, String query) {
         driver.get("https://www.alza.cz/");
 
@@ -194,7 +194,7 @@ public class ProcessTests {
     }
 
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml, 1"})
+    @CsvSource({"test.e--mail@example.com, password1, SAVO Original 4 kg, 1"})
     public void increaseQuantity(String username, String password, String query, int increase) {
         driver.get("https://www.alza.cz/");
 
@@ -215,7 +215,7 @@ public class ProcessTests {
     }
 
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, DUREX Masážní gel 2v1 s Aloe Vera 200 ml, 2"})
+    @CsvSource({"test.e--mail@example.com, password1, SAVO Original 4 kg, 2"})
     public void addToCart(String username, String password, String query, int quantity) {
         driver.get("https://www.alza.cz/");
 
