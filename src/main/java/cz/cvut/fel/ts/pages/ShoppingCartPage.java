@@ -18,7 +18,7 @@ public class ShoppingCartPage {
     @FindBy(className = "mainItem")
     WebElement outputName;
 
-    @FindBy(className = "c5")
+    @FindBy(css = ".last.price")
     WebElement outputPrize;
 
     @FindBy(xpath = "/html/body/div[5]/div/div/div[1]/div[5]/div/div/div[3]/div[7]/div/table/tbody/tr/td[3]/div/div[2]/input")
@@ -41,6 +41,8 @@ public class ShoppingCartPage {
     }
 
     public double getTotalPrice() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@class=\"last price\"]")));
         WebElement totalPrice = driver.findElement(By.xpath("//*[@class=\"last price\"]"));
         return Double.parseDouble(totalPrice.getText().replace("Kč", "").replace(" ", ""));
     }
@@ -50,6 +52,8 @@ public class ShoppingCartPage {
     }
 
     public int getQuantity() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div[5]/div/div/div[1]/div[5]/div/div/div[3]/div[7]/div/table/tbody/tr/td[3]/div/div[2]/input")));
         return Integer.parseInt(outputQuantity.getAttribute("value"));
     }
 
@@ -58,6 +62,31 @@ public class ShoppingCartPage {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("c5")));
 
         return Integer.parseInt(outputPrize.getText().split(" ")[0]);
+    }
+
+    public void openCouponInput() {
+        // //*[@id="discountContainerDiscountCode"]/div[1]
+
+        WebElement couponInput = driver.findElement(By.xpath("//*[@id=\"discountContainerDiscountCode\"]/div[1]"));
+        couponInput.click();
+    }
+
+    public void fillCoupon(String coupon) {
+        openCouponInput();
+
+        WebElement couponInput = driver.findElement(By.xpath("//*[@id=\"txtDiscountCode\"]"));
+        couponInput.sendKeys(coupon);
+
+        WebElement applyButton = driver.findElement(By.xpath("//*[@id=\"discountContainerDiscountCode\"]/div[2]/a"));
+        applyButton.click();
+    }
+
+    public String getCouponError() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id=\"alzaDialog\"]/div[3]/div/div[2]/div")));
+
+        WebElement error = driver.findElement(By.xpath("//*[@id=\"alzaDialog\"]/div[3]/div/div[2]/div"));
+        return error.getText();
     }
 
     public void deleteFromCart() {
