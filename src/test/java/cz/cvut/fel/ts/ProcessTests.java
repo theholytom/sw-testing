@@ -33,22 +33,24 @@ public class ProcessTests {
     @BeforeEach
     public void setUp() {
         driver = new ChromeDriver();
+
+        // we get to alza site
+        driver.get("https://www.alza.cz/");
+
+        // init main page
+        mainPage = new MainPage(driver);
+        mainPage.acceptCookies();
     }
 
     @AfterEach
     public void finish () {
-        driver.quit();
+        //driver.quit();
     }
 
     //register
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, +420, 123 456 789"})
+    @CsvSource({"test.e--mail@exapple.com, password2, +420, 924 456 789"})
     public void register(String email, String password, String countryCode, String phoneNumber) {
-
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
         mainPage.openDropdown();
         registerPage = mainPage.clickRegister();
 
@@ -74,11 +76,6 @@ public class ProcessTests {
     @ParameterizedTest
     @CsvSource({"test.e--mail@example.com, password1"})
     public void login(String username, String password) {
-
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
         loginPage = mainPage.clickLogin();
 
         loginPage.login(username, password);
@@ -94,16 +91,12 @@ public class ProcessTests {
         Assertions.assertEquals("+420 123 456 789", number);
     }
 
-    // log out
-
-    // set ISIC
+    /**
+     * Edge case test n. 1 for ISIC input
+     */
     @ParameterizedTest
     @CsvSource({"test.e--mail@example.com, password1, Tomáš Holý, S420301310909N"})
-    public void setISIC(String username, String password, String name, String number) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
+    public void setISIC_goodUsername_goodNumber(String username, String password, String name, String number) {
         loginPage = mainPage.clickLogin();
 
         loginPage.login(username, password);
@@ -121,27 +114,71 @@ public class ProcessTests {
         profilePage.deleteISIC();
     }
 
-    // change language
-//    @ParameterizedTest
-//    @EnumSource(value = Language.class, names = "EN")
-//    public void changeLanguage(Language language) {
-//        driver.get("https://www.alza.cz/");
-//
-//        mainPage = new MainPage(driver);
-//        mainPage.acceptCookies();
-//        mainPage.changeLanguage(language);
-//
-//        // ASSERTIONS
-//    }
+    /**
+     * Edge case test n. 2 for ISIC input - error
+     */
+    @ParameterizedTest
+    @CsvSource({"test.e--mail@example.com, password1, Tomášek Holý, S420301310909N"})
+    public void setISIC_wrongUsername_goodNumber(String username, String password, String name, String number) {
+        loginPage = mainPage.clickLogin();
+
+        loginPage.login(username, password);
+
+        mainPage.openDropdown();
+        profilePage = mainPage.clickMyProfile();
+        profilePage.clickIsic();
+        profilePage.openForm();
+        profilePage.addISIC(name, number);
+
+        // ASSERTIONS
+        Assertions.assertThrows(Exception.class, () -> profilePage.getISICNumber());
+    }
+
+    /**
+     * Edge case test n. 3 for ISIC input - error
+     */
+    @ParameterizedTest
+    @CsvSource({"test.e--mail@example.com, password1, Tomáš Holý, S420351310909N"})
+    public void setISIC_goodUsername_wrongNumber(String username, String password, String name, String number) {
+        loginPage = mainPage.clickLogin();
+
+        loginPage.login(username, password);
+
+        mainPage.openDropdown();
+        profilePage = mainPage.clickMyProfile();
+        profilePage.clickIsic();
+        profilePage.openForm();
+        profilePage.addISIC(name, number);
+
+        // ASSERTIONS
+        Assertions.assertThrows(Exception.class, () -> profilePage.getISICNumber());
+    }
+
+    /**
+     * Edge case test n. 4 for ISIC input - error
+     */
+    @ParameterizedTest
+    @CsvSource({"test.e--mail@example.com, password1, Tomášek Holý, S420501310909N"})
+    public void setISIC_wrongUsername_wrongNumber(String username, String password, String name, String number) {
+        loginPage = mainPage.clickLogin();
+
+        loginPage.login(username, password);
+
+        mainPage.openDropdown();
+        profilePage = mainPage.clickMyProfile();
+        profilePage.clickIsic();
+        profilePage.openForm();
+        profilePage.addISIC(name, number);
+
+
+        // ASSERTIONS
+        Assertions.assertThrows(Exception.class, () -> profilePage.getISICNumber());
+    }
 
     // add address
     @ParameterizedTest
     @CsvSource({"test.e--mail@example.com, password1, tomik bobik, Pod Dubem, 12345, Praha, 739 038 398"})
     public void addAddress(String username, String password, String name, String street, String postalCode, String city, String phone) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
         loginPage = mainPage.clickLogin();
 
         loginPage.login(username, password);
@@ -168,10 +205,6 @@ public class ProcessTests {
     @ParameterizedTest
     @CsvSource({"test.e--mail@example.com, password1, SAVO Original 4 kg"})
     public void addToFavorite(String username, String password, String query) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
         loginPage = mainPage.clickLogin();
 
         loginPage.login(username, password);
@@ -197,10 +230,6 @@ public class ProcessTests {
     @ParameterizedTest
     @CsvSource({"test.e--mail@example.com, password1, SAVO Original 4 kg, 1"})
     public void increaseQuantity(String username, String password, String query, int increase) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
         loginPage = mainPage.clickLogin();
 
         loginPage.login(username, password);
@@ -218,11 +247,6 @@ public class ProcessTests {
     @ParameterizedTest
     @CsvSource({"test.e--mail@example.com, password1, SAVO Original 4 kg, 2"})
     public void addToCart(String username, String password, String query, int quantity) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
-
         search = mainPage.search(query);
 
         productPage = search.clickResult(0);
@@ -245,18 +269,19 @@ public class ProcessTests {
         Assertions.assertEquals(expectedPrice, actualPrice);
     }
 
+    /*
+    * test that checks if special product is discounted after buying 2
+    * */
     @ParameterizedTest
     @CsvSource({"AlzaPower Core Charge USB-A to USB-C 2.0 2m bílý"})
     public void twoProductsQuantityDiscount(String query) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
-
+        // searching the query
         search = mainPage.search(query);
 
+        // getting to the product page
         productPage = search.clickResult(0);
 
+        // price of the product
         int formerPrice = Integer.parseInt(productPage.getProductPrice());
 
         // increase quantity to 2
@@ -265,12 +290,16 @@ public class ProcessTests {
         // get discount
         double discount = productPage.getQuantityDiscount();
 
+        // getting into the cart
         productPage.addToCart();
         productPage.goToCart();
 
-        ShoppingCartPage shoppingCartPage = new ShoppingCartPage(driver);
+        shoppingCartPage = new ShoppingCartPage(driver);
+
+        // getting total price
         double totalPrice = shoppingCartPage.getTotalPrice();
 
+        // computing discounted price
         int discountPrice = (int) (2 * formerPrice - Math.round(discount));
 
         // ASSERTIONS
@@ -281,21 +310,21 @@ public class ProcessTests {
     @ParameterizedTest
     @CsvSource({"UDUHDD"})
     public void wrongCoupon(String coupon) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
-
+        // we search for our term - it doesn't matter, we just want something in the cart
         search = mainPage.search("SAVO Original 4 kg");
 
+        // we get to the product page
         productPage = search.clickResult(0);
 
+        // we put the product into the cart
         productPage.addToCart();
         productPage.goToCart();
 
+        // init of shopping cart
         ShoppingCartPage shoppingCartPage = new ShoppingCartPage(driver);
         shoppingCartPage.fillCoupon(coupon);
 
+        // this is a error we expect
         String expectedError = "Poukaz nešlo použít\n" +
                 "Zadaný slevový / dárkový poukaz není platný.";
 
@@ -306,14 +335,13 @@ public class ProcessTests {
     @ParameterizedTest
     @CsvSource({"ipad M4"})
     public void searchQueryCorresponds(String query) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
-
+        // searching the query
         search = mainPage.search(query);
 
+        // expected query
         String expectedQuery = "Vyhledáno: " + query;
+
+        // actual query
         String actualQuery = search.getSearchQuery();
 
         // ASSERTIONS
@@ -323,16 +351,16 @@ public class ProcessTests {
     @ParameterizedTest
     @CsvSource({"ipad m4"})
     public void productCorresponds(String query) {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
-
+        // searching the query
         search = mainPage.search(query);
 
+        // expected name of the product
         String expectedQuery = search.GetResultText(0);
+
+        // clicking at the product page
         productPage = search.clickResult(0);
 
+        // name of the product at the product page
         String actualQuery = productPage.getProductName();
 
         // ASSERTIONS
@@ -341,16 +369,13 @@ public class ProcessTests {
 
     @Test
     public void emptySearchDoesntGoThrough() {
-        driver.get("https://www.alza.cz/");
-
-        mainPage = new MainPage(driver);
-        mainPage.acceptCookies();
-
-        // zjistime momentalni url a zjistime, jestli se nezmeni
+        // we acknowledge site url before trying to search
         String expectedQuery = driver.getCurrentUrl();
 
+        // searching empty query
         search = mainPage.search("");
 
+        // "new" url
         String actualQuery = driver.getCurrentUrl();
 
         // ASSERTIONS
