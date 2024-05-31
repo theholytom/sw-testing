@@ -30,6 +30,9 @@ public class ShoppingCartPage {
     @FindBy(xpath = "/html/body/div[5]/div/div/div[1]/div[5]/div/div/div[3]/div[7]/div/table/tbody/tr/td[7]/div/div/ul/li[1]")
     WebElement deleteButton;
 
+    @FindBy (xpath = "//*[@id=\"discountContainerDiscountCode\"]/div[1]")
+    WebElement couponInput;
+
     public ShoppingCartPage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -59,15 +62,11 @@ public class ShoppingCartPage {
 
     public int getProductPrice() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("c5")));
-
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".last.price")));
         return Integer.parseInt(outputPrize.getText().split(" ")[0]);
     }
 
     public void openCouponInput() {
-        // //*[@id="discountContainerDiscountCode"]/div[1]
-
-        WebElement couponInput = driver.findElement(By.xpath("//*[@id=\"discountContainerDiscountCode\"]/div[1]"));
         couponInput.click();
     }
 
