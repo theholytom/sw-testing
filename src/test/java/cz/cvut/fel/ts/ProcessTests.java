@@ -49,7 +49,7 @@ public class ProcessTests {
 
     //register
     @ParameterizedTest
-    @CsvSource({"test.e--mail@exapple.com, password2, +420, 924 456 789"})
+    @CsvSource({"test.e-mail@exapple.com, password2, +420, 924 456 789"})
     public void register(String email, String password, String countryCode, String phoneNumber) {
         mainPage.openDropdown();
         registerPage = mainPage.clickRegister();
@@ -228,11 +228,8 @@ public class ProcessTests {
     }
 
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, SAVO Original 4 kg, 1"})
-    public void increaseQuantity(String username, String password, String query, int increase) {
-        loginPage = mainPage.clickLogin();
-
-        loginPage.login(username, password);
+    @CsvSource({"SAVO Original 4 kg, 1"})
+    public void increaseQuantity(String query, int increase) {
 
         search = mainPage.search(query);
 
@@ -245,8 +242,8 @@ public class ProcessTests {
     }
 
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, SAVO Original 4 kg, 2"})
-    public void addToCart(String username, String password, String query, int quantity) {
+    @CsvSource({"SAVO Original 4 kg, 2"})
+    public void addToCart(String query, int quantity) {
         search = mainPage.search(query);
 
         productPage = search.clickResult(0);
