@@ -1,10 +1,7 @@
 package cz.cvut.fel.ts;
 
 import cz.cvut.fel.ts.pages.*;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -44,12 +41,13 @@ public class ProcessTests {
 
     @AfterEach
     public void finish () {
-        //driver.quit();
+        driver.quit();
     }
 
     //register
+    @Order(1)
     @ParameterizedTest
-    @CsvSource({"test.e-mail@exapple.com, password2, +420, 924 456 789"})
+    @CsvSource({"test.ee-mail@exapple.com, password1, +420, 924 456 789"})
     public void register(String email, String password, String countryCode, String phoneNumber) {
         mainPage.openDropdown();
         registerPage = mainPage.clickRegister();
@@ -74,7 +72,7 @@ public class ProcessTests {
 
     //login
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1"})
+    @CsvSource({"test.ee-mail@exapple.com, password1"})
     public void login(String username, String password) {
         loginPage = mainPage.clickLogin();
 
@@ -88,14 +86,14 @@ public class ProcessTests {
 
         // ASSERTIONS
         Assertions.assertEquals(username, mail);
-        Assertions.assertEquals("+420 123 456 789", number);
+        Assertions.assertEquals("+420 924 456 789", number);
     }
 
     /**
      * Edge case test n. 1 for ISIC input
      */
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, Tomáš Holý, S420301310909N"})
+    @CsvSource({"test.ee-mail@exapple.com, password1, Tomáš Holý, S420301310909N"})
     public void setISIC_goodUsername_goodNumber(String username, String password, String name, String number) {
         loginPage = mainPage.clickLogin();
 
@@ -118,7 +116,7 @@ public class ProcessTests {
      * Edge case test n. 2 for ISIC input - error
      */
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, Tomášek Holý, S420301310909N"})
+    @CsvSource({"test.ee-mail@exapple.com, password1, Tomášek Holý, S420301310909N"})
     public void setISIC_wrongUsername_goodNumber(String username, String password, String name, String number) {
         loginPage = mainPage.clickLogin();
 
@@ -138,7 +136,7 @@ public class ProcessTests {
      * Edge case test n. 3 for ISIC input - error
      */
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, Tomáš Holý, S420351310909N"})
+    @CsvSource({"test.ee-mail@exapple.com, password1, Tomáš Holý, S420351310909N"})
     public void setISIC_goodUsername_wrongNumber(String username, String password, String name, String number) {
         loginPage = mainPage.clickLogin();
 
@@ -158,7 +156,7 @@ public class ProcessTests {
      * Edge case test n. 4 for ISIC input - error
      */
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, Tomášek Holý, S420501310909N"})
+    @CsvSource({"test.ee-mail@exapple.com, password1, Tomášek Holý, S420501310909N"})
     public void setISIC_wrongUsername_wrongNumber(String username, String password, String name, String number) {
         loginPage = mainPage.clickLogin();
 
@@ -177,7 +175,7 @@ public class ProcessTests {
 
     // add address
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, tomik bobik, Pod Dubem, 12345, Praha, 739 038 398"})
+    @CsvSource({"test.ee-mail@exapple.com, password1, tomik bobik, Pod Dubem, 12345, Praha, 739 038 398"})
     public void addAddress(String username, String password, String name, String street, String postalCode, String city, String phone) {
         loginPage = mainPage.clickLogin();
 
@@ -203,7 +201,7 @@ public class ProcessTests {
     }
 
     @ParameterizedTest
-    @CsvSource({"test.e--mail@example.com, password1, SAVO Original 4 kg"})
+    @CsvSource({"test.ee-mail@exapple.com, password1, SAVO Original 4 kg"})
     public void addToFavorite(String username, String password, String query) {
         loginPage = mainPage.clickLogin();
 
